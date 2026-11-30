@@ -1,4 +1,12 @@
-# La campaña en Meta (creada el 21/10, en pausa)
+# La campaña en Meta
+
+> **Vigente (30/11):** cuenta `act_1141864065246239` («Mura - ES», portafolio de Profit), campaña **`52585971203356`**
+> (activa desde el 10/11), conjunto **`52588391414956`** «Mujeres 25–48 · España · Advantage+» (22 €/día, AddToCart,
+> edad real 25–65 por Advantage+). El conjunto `52585971218156` «NO USAR» está en pausa y vacío. La campaña
+> `52549695358270` y el conjunto `52549695445670` de abajo son de octubre y **ya no se usan**: lo que sigue es la
+> historia, en orden; lo más reciente está al final.
+
+# Historia: la campaña creada el 21/10 (ya no se usa)
 
 Creada por API con `tienda/meta-campana.sh` desde la sesión con las variables
 `META_*`. Está **en pausa** y sin anuncios: se activa el 2/11 cuando estén
