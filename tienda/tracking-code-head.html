@@ -789,6 +789,9 @@ window.MURA_PARTE = 'head';
     /* La línea del paso de pago sobre Bizum (sección 19): nota al pie,
        no aviso — gris y pequeña, sin caja. */
     '.mura-aviso-pago { margin: 24px 0 0 0; font-size: 12.5px; line-height: 1.7; letter-spacing: .02em; color: #55524B; }',
+    /* La prenda agotada (sección 19): esta sí es aviso, la misma caja
+       que el «consúltanos» de fuera de España. */
+    '.mura-aviso-agotado { margin: 28px 0 0 0; padding: 14px 16px; border: 1px solid rgba(29,27,24,.25); font-size: 13.5px; line-height: 1.8; color: #1D1B18; }',
     '.mura-cp-otras { display: block; width: 100%; margin-top: 10px; padding: 4px 0 !important; font-size: 12px !important; letter-spacing: .04em; color: #55524B !important; border-bottom: none !important; cursor: pointer; }',
 
     /* ---------- Panel de puntos NACEX.shop (sección 14) ----------
@@ -850,6 +853,16 @@ window.MURA_PARTE = 'head';
        input: las dos forman un solo trazo continuo. */
     '.apply-coupon-btn { background: transparent !important; border: none !important; border-bottom: 1px solid rgba(29,27,24,.3) !important; border-radius: 0 !important; padding: 0 18px !important; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase; color: #1D1B18 !important; }',
     '.apply-coupon-btn:disabled { color: rgba(29,27,24,.35) !important; }',
+    /* El texto de la casilla, como la etiqueta «SUBTOTAL»: mismo color,
+       negrita (600, como SUBTOTAL en el ordenador), cuerpo y mayúsculas (petición de Sonia, 27/11). El gris
+       fino de antes no se distinguía. */
+    '.coupon-input::placeholder { color: #55524B !important; opacity: 1; font-weight: 600; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }',
+    /* En pantallas de 400 px o menos (casi todos los iPhone) el CSS de
+       GHL esconde la casilla del cupón del resumen (`.desktop` con
+       display:none !important) y solo deja la suya al final del paso de
+       pago, donde las clientas no la encuentran (BLACK20, 27/11). La
+       sacamos también en el móvil, a todo el ancho. */
+    '@media (max-width:400px) { .hl-cart-summary-container .coupon-container.desktop { display: flex !important; width: 100%; align-items: stretch !important; } .hl-cart-summary-container .coupon-container.desktop .coupon-text-container { width: 100%; } }',
     /* GHL le pone `border-bottom` a `.hl-divider`; si solo cambiamos el
        border-top salen las dos líneas. */
     '.hl-divider { border-top: 1px solid rgba(29,27,24,.10) !important; border-bottom: none !important; margin: 20px 0 !important; }',
@@ -944,7 +957,8 @@ window.MURA_PARTE = 'head';
       'Resumen del carrito': 'Tu pedido',
       'Editar carrito': 'Editar',
       'Cupón': 'Código de descuento',
-      'Introduce el código del cupón': 'Introduce tu código',
+      'Introduce el código del cupón': 'Aplica tu código',
+      'Introduce tu código': 'Aplica tu código',   // el de los ajustes de GHL (27/11)
       'Descuento (cupón)': 'Descuento',
       'Eliminar': 'Quitar'
     };
@@ -1540,28 +1554,88 @@ window.MURA_PARTE = 'head';
      hacer nada más. El botón del paso 1 también es `.payment-btn`,
      pero sin id: por eso se busca por el id.
 
+     27/11: desde las 13:30 todos los Bizum caducaban sin llegar al
+     banco (fallo entre Stripe/Openbank y Bizum, incidencia del 27/11)
+     y se deshabilitó Bizum en la configuración «Store» de Stripe. Con
+     Bizum apagado la línea no tiene sentido: BIZUM_ACTIVO la quita.
+     Al volver a habilitar Bizum en Stripe, poner BIZUM_ACTIVO = true,
+     regenerar y re-pegar. (`window.MURA_BIZUM` lo fuerza en pruebas.)
+
+     Prenda agotada (27/11). Si al crear el pedido una prenda no tiene
+     stock, el servidor de GHL devuelve «<prenda> is currently out of
+     stock» y el checkout lo pinta, en inglés, en una caja
+     `.alert.alert-danger` del paso de pago, lejos del botón (bundle
+     BHcxGC3n.js: icono + texto). El botón no hace nada más. Pasa
+     también con stock: mientras un Bizum está en curso (hasta 10
+     min), GHL reserva la prenda para ese pedido, y si la clienta
+     reintenta antes, le sale agotada. Aquí se traduce la caja y se
+     añade una nota junto al botón que explica las dos salidas. Las
+     dos notas van en la misma pasada porque comparten sitio: como
+     secciones separadas, cada una movería la de la otra en bucle.
+
      Pruebas: tienda/pruebas/aviso-pago.test.js */
 
   function avisoPago() {
+    var BIZUM_ACTIVO = false;
+    if (typeof window.MURA_BIZUM === 'boolean') BIZUM_ACTIVO = window.MURA_BIZUM;
     var TEXTO = 'Si pagas con Bizum, confírmalo en la app de tu banco. ' +
       'Puede tardar un par de minutos; no es necesario repetir el pedido.';
+    var TEXTO_AGOTADO = 'Alguna prenda de tu pedido no está disponible. Si acabas de ' +
+      'intentar pagar con Bizum, queda reservada para ese pago unos diez minutos; ' +
+      'después podrás terminar la compra. Si no, es que se ha agotado: quítala del ' +
+      'carrito para continuar.';
+    var RE_INGLES = /(\S[^\n]*?) is currently out of stock\.?/g;
+    var MARCA_ES = 'no está disponible en este momento';
+
+    /* Solo se cambian los nodos de texto: el icono y el elemento son
+       de Vue y se quedan. Ya traducido no vuelve a coincidir. */
+    function traducir() {
+      var cajas = document.querySelectorAll('.alert-danger');
+      var hay = false;
+      for (var i = 0; i < cajas.length; i++) {
+        var caja = cajas[i];
+        for (var n = caja.firstChild; n; n = n.nextSibling) {
+          if (n.nodeType !== 3 || n.nodeValue.indexOf('out of stock') < 0) continue;
+          var nuevo = n.nodeValue.replace(RE_INGLES, '«$1» ' + MARCA_ES + '.');
+          if (nuevo !== n.nodeValue) n.nodeValue = nuevo;
+        }
+        if (caja.style.display !== 'none' && caja.textContent.indexOf(MARCA_ES) >= 0) hay = true;
+      }
+      return hay;
+    }
+
+    function nota(clase, texto) {
+      var p = document.createElement('p');
+      p.className = clase;
+      p.textContent = texto;
+      return p;
+    }
 
     function pasada() {
+      var agotado = traducir();
       var ancla = document.getElementById('make-payment') ||
         document.querySelector('.order-form-footer');
       if (!ancla || !ancla.parentNode) return;
-      var previo = ancla.previousElementSibling;
-      if (previo && previo.classList.contains('mura-aviso-pago')) return;
-      var viejos = document.querySelectorAll('.mura-aviso-pago');
-      for (var i = 0; i < viejos.length; i++) viejos[i].parentNode.removeChild(viejos[i]);
-      var p = document.createElement('p');
-      p.className = 'mura-aviso-pago';
-      p.textContent = TEXTO;
-      ancla.parentNode.insertBefore(p, ancla);
+      var quiero = [];
+      if (agotado) quiero.push('mura-aviso-agotado');
+      if (BIZUM_ACTIVO) quiero.push('mura-aviso-pago');
+      var puestas = document.querySelectorAll('.mura-aviso-pago, .mura-aviso-agotado');
+      var bien = puestas.length === quiero.length;
+      var el = ancla.previousElementSibling;
+      for (var i = quiero.length - 1; bien && i >= 0; i--) {
+        if (!el || !el.classList.contains(quiero[i])) bien = false;
+        else el = el.previousElementSibling;
+      }
+      if (bien) return;
+      for (var j = 0; j < puestas.length; j++) puestas[j].parentNode.removeChild(puestas[j]);
+      if (agotado) ancla.parentNode.insertBefore(nota('mura-aviso-agotado', TEXTO_AGOTADO), ancla);
+      if (BIZUM_ACTIVO) ancla.parentNode.insertBefore(nota('mura-aviso-pago', TEXTO), ancla);
     }
 
     pasada();
-    new MutationObserver(pasada).observe(document.body, { childList: true, subtree: true });
+    /* characterData: Vue cambia el texto de la caja sin tocar nodos. */
+    new MutationObserver(pasada).observe(document.body,
+      { childList: true, subtree: true, characterData: true });
   }
 
   /* ============================================================
@@ -2713,9 +2787,6 @@ window.MURA_PARTE = 'head';
     '.mura-dto-p { font-size: 14px; line-height: 1.9; color: #55524B; margin: 0 0 28px; }',
     ".mura-dto-btn, .mura-dto-btn:hover, .mura-dto-btn:visited { display: flex; align-items: center; justify-content: center; height: 52px; background: #1D1B18; color: #F0EEE8 !important; text-decoration: none !important; font-family: 'Jost', sans-serif; font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; font-weight: 300; transition: background .2s ease; }",
     '.mura-dto-btn:hover { background: #38352F; }',
-    /* Black Friday: el código, grande y copiable */
-    ".mura-dto-cod { display: flex; width: 100%; align-items: center; justify-content: space-between; margin: 0 0 14px; padding: 14px 16px; background: none; border: 1px dashed #1D1B18; cursor: pointer; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .22em; color: #1D1B18; }",
-    ".mura-dto-cod span { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #8A857B; font-weight: 300; }",
     ".mura-dto-no { display: block; width: 100%; margin-top: 18px; padding: 4px 0; background: none; border: none; cursor: pointer; text-align: center; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8A857B; text-decoration: none; }",
     '.mura-dto-no:hover { color: #1D1B18; }',
     ".mura-dto-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; background: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-weight: 200; font-size: 22px; line-height: 1; color: #8A857B; }",
@@ -2737,23 +2808,9 @@ window.MURA_PARTE = 'head';
     '}'
   ].join('\n');
 
-  /* BLACK FRIDAY (27/11): mientras dura la campaña, el mismo panel anuncia
-     el código en vez del 10 % de la newsletter, y sale también a quien ya
-     está suscrita. Fuera de las fechas vuelve solo al 10 %: no hay que
-     volver a pegar nada el 1/12. Fechas en UTC: del 27/11 00:00 al 30/11
-     23:59 hora peninsular, igual que el cupón BLACK20 en GHL. */
-  var CAMPANA = {
-    desde: Date.UTC(2026, 10, 26, 23, 0, 0),
-    hasta: Date.UTC(2026, 10, 30, 22, 59, 59),
-    codigo: 'BLACK20',
-    pct: '20 %'
-  };
-  function hayCampana() { var t = Date.now(); return t >= CAMPANA.desde && t <= CAMPANA.hasta; }
-
   function montarAviso10() {
-    var BF = hayCampana();
     var CLAVE = 'mura_dto';              /* localStorage: 'suscrita' → no sale más */
-    var CLAVE_VISTO = BF ? 'mura_bf_visto' : 'mura_dto_visto';  /* sessionStorage: el panel ya entró en esta visita */
+    var CLAVE_VISTO = 'mura_dto_visto';  /* sessionStorage: el panel ya entró en esta visita */
     var ENTRA = 1000, SE_RECOGE = 6000;
     var esHome = path === '';
 
@@ -2781,7 +2838,7 @@ window.MURA_PARTE = 'head';
        alguien ejecuta la fuente entera desde el <head>. */
     if (!document.body) { document.addEventListener('DOMContentLoaded', montarAviso10); return; }
     if (document.querySelector('.mura-dto')) return;
-    if (!BF) { try { if (localStorage.getItem(CLAVE) === 'suscrita') return; } catch (e) {} }
+    try { if (localStorage.getItem(CLAVE) === 'suscrita') return; } catch (e) {}
     var visto = false;
     try { visto = sessionStorage.getItem(CLAVE_VISTO) === '1'; } catch (e) {}
 
@@ -2789,19 +2846,7 @@ window.MURA_PARTE = 'head';
 
     var raiz = document.createElement('div');
     raiz.className = 'mura-dto';
-    raiz.innerHTML = BF ?
-      '<div class="mura-dto-panel" role="dialog" aria-label="Black Friday: ' + CAMPANA.pct + ' en toda la web" tabindex="-1">' +
-        '<button type="button" class="mura-dto-x" aria-label="Cerrar">\u00d7</button>' +
-        '<div class="mura-dto-l">Black Friday</div>' +
-        '<div class="mura-dto-raya"></div>' +
-        '<p class="mura-dto-t">' + CAMPANA.pct + ' en toda la web.</p>' +
-        '<p class="mura-dto-p">Hasta el lunes 30. Escribe el código al pagar; no se acumula con el 10 % de bienvenida.</p>' +
-        '<button type="button" class="mura-dto-cod" aria-label="Copiar el código ' + CAMPANA.codigo + '">' + CAMPANA.codigo + '<span>Copiar</span></button>' +
-        '<a class="mura-dto-btn" href="/prendas">Ver prendas</a>' +
-        '<button type="button" class="mura-dto-no">Ahora no</button>' +
-      '</div>' +
-      '<button type="button" class="mura-dto-tab" aria-label="Ver el código de Black Friday"><span>\u2212' + CAMPANA.pct + '</span></button>'
-    :
+    raiz.innerHTML =
       '<div class="mura-dto-panel" role="dialog" aria-label="Newsletter: 10 % en tu primera compra" tabindex="-1">' +
         '<button type="button" class="mura-dto-x" aria-label="Cerrar">\u00d7</button>' +
         '<div class="mura-dto-l">Newsletter</div>' +
@@ -2841,14 +2886,8 @@ window.MURA_PARTE = 'head';
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && raiz.classList.contains('abierto')) recoger();
     });
-    var cod = raiz.querySelector('.mura-dto-cod');
-    if (cod) cod.addEventListener('click', function () {
-      var hecho = function () { var s = cod.querySelector('span'); if (s) s.textContent = 'Copiado'; };
-      try { navigator.clipboard.writeText(CAMPANA.codigo).then(hecho, hecho); } catch (e) { hecho(); }
-      try { if (typeof window.clarity === 'function') window.clarity('event', 'copiar_codigo_bf'); } catch (e) {}
-    });
     raiz.querySelector('.mura-dto-btn').addEventListener('click', function (ev) {
-      if (BF || !esHome) return; /* fuera de la home el enlace navega a /#mura-nl */
+      if (!esHome) return; /* fuera de la home el enlace navega a /#mura-nl */
       /* Por id con almohadilla, a propósito: poda-css.js toma por clase
          cualquier `mura-…` que salga en el código, salvo si va tras `#`. */
       var form = document.querySelector('#mura-nl');
@@ -3024,7 +3063,7 @@ window.MURA_PARTE = 'head';
        se oculta desde el CSS; el texto solo se cambia aquí.
      quantityColumnHeading       → Ud.
      couponHeadline              → Código de descuento
-     couponCodePlaceholder       → Introduce tu código
+     couponCodePlaceholder       → Introduce tu código (el global lo cambia a «Aplica tu código»)
      applyCouponButtonText       → Aplicar
      subtotalColumnHeading       → Subtotal
      discountHeading             → Descuento

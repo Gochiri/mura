@@ -188,6 +188,7 @@ a.mura-color-thumb:hover, a.mura-color-thumb:focus-visible { border-color: #8A85
 .hl_page-preview--content .mura-cp-fuera { margin: 28px 0 0 0; padding: 14px 16px; border: 1px solid rgba(29,27,24,.25); font-size: 13.5px; line-height: 1.8; color: #1D1B18; }
 .hl_page-preview--content .mura-cp-fuera a { text-decoration: none !important; border-bottom: 1px solid #1D1B18; color: #1D1B18 !important; white-space: nowrap; }
 .hl_page-preview--content .mura-aviso-pago { margin: 24px 0 0 0; font-size: 12.5px; line-height: 1.7; letter-spacing: .02em; color: #55524B; }
+.hl_page-preview--content .mura-aviso-agotado { margin: 28px 0 0 0; padding: 14px 16px; border: 1px solid rgba(29,27,24,.25); font-size: 13.5px; line-height: 1.8; color: #1D1B18; }
 .hl_page-preview--content .mura-cp-otras { display: block; width: 100%; margin-top: 10px; padding: 4px 0 !important; font-size: 12px !important; letter-spacing: .04em; color: #55524B !important; border-bottom: none !important; cursor: pointer; }
 .hl_page-preview--content .shipping-options-wrapper { display: flex; flex-direction: column; }
 .hl_page-preview--content .mura-puntos { margin: 18px 0 0 0; padding: 18px 0 0 0; border-top: 1px solid rgba(29,27,24,.15); }
@@ -221,6 +222,8 @@ a.mura-color-thumb:hover, a.mura-color-thumb:focus-visible { border-color: #8A85
 .hl_page-preview--content .coupon-input { min-height: 44px !important; flex: 1; font-size: 13px !important; }
 .hl_page-preview--content .apply-coupon-btn { background: transparent !important; border: none !important; border-bottom: 1px solid rgba(29,27,24,.3) !important; border-radius: 0 !important; padding: 0 18px !important; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase; color: #1D1B18 !important; }
 .hl_page-preview--content .apply-coupon-btn:disabled { color: rgba(29,27,24,.35) !important; }
+.hl_page-preview--content .coupon-input::placeholder { color: #55524B !important; opacity: 1; font-weight: 600; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width:400px) { .hl_page-preview--content .hl-cart-summary-container .coupon-container.desktop { display: flex !important; width: 100%; align-items: stretch !important; } .hl-cart-summary-container .coupon-container.desktop .coupon-text-container { width: 100%; } }
 .hl_page-preview--content .hl-divider { border-top: 1px solid rgba(29,27,24,.10) !important; border-bottom: none !important; margin: 20px 0 !important; }
 .hl_page-preview--content .cart-subtotal, .hl_page-preview--content .cart-total { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; margin: 0 !important; }
 .hl_page-preview--content .cart-subtotal p, .hl_page-preview--content .cart-total p { margin: 0; font-size: 14px !important; }

@@ -306,3 +306,17 @@ vídeos en el orden de GHL). El 28/11 se pasaron al repo las versiones publicada
 `web/prendas.html` y `web/colecciones.html` (la ficha publicada no trae el comentario de cabecera ni el bloque
 `mura:css`). **El código de ese Worker no está en el repo**: `tienda/worker-productos.js` es el antiguo. Pedírselo a
 Sonia antes de tocar nada del catálogo. El entorno de Claude no llega a ese dominio (403 del proxy).
+
+### Código global: cambios publicados el 27/11 que no estaban en el repo (recuperados el 30/11)
+
+El Tracking Code publicado llevaba cambios del 27/11 hechos fuera de esta rama (no están en ningún commit):
+- **Bizum desactivado**: desde las 13:30 del 27/11 los Bizum caducaban sin llegar al banco (incidencia entre
+  Stripe/Openbank y Bizum) y se deshabilitó Bizum en Stripe. `BIZUM_ACTIVO = false` quita el aviso de Bizum del pago;
+  al volver a activarlo en Stripe, ponerlo a `true`, regenerar y volver a pegar.
+- **Prenda agotada en el checkout**: traduce la caja en inglés «is currently out of stock» y explica que un Bizum en
+  curso reserva la prenda unos diez minutos.
+- **Casilla del cupón**: visible también en móviles de 400 px o menos (GHL la escondía) y texto «Aplica tu código»
+  (petición de Sonia, 27/11).
+
+El 30/11 se pasó al repo la fuente publicada y se regeneraron los pegables (`build.sh`): coinciden con lo publicado.
+El panel de Black Friday que se preparó el 27/11 nunca llegó a pegarse y queda fuera.
