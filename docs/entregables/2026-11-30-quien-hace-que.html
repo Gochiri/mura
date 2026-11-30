@@ -1,0 +1,202 @@
+<title>MÛRA · Quién hace qué</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Documento A4 de MÛRA: hojas crema apiladas, una idea por hoja, pensado para
+   descargarse en PDF. Un solo aspecto a propósito (papel), en claro siempre. */
+:root {
+  --papel: #F6F2EB;
+  --tinta: #1E1B1A;
+  --suave: #6B645C;
+  --linea: #D9D1C5;
+  --mesa: #E4DDD2;
+  --fondo-nota: #EDE7DC;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--mesa); color: var(--tinta); font-family: var(--sans); font-weight: 300; font-size: 14.5px; line-height: 1.65; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
+.hoja { background: var(--papel); width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto 28px; padding: 16mm 17mm 14mm; display: flex; flex-direction: column; box-shadow: 0 2px 18px rgba(30,27,26,.10); }
+.cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--linea); padding-bottom: 10px; margin-bottom: 26px; }
+.marca { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: .42em; }
+.cab span { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); text-align: right; }
+.pie { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); border-top: 1px solid var(--linea); }
+.cuerpo { display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--sans); font-weight: 400; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; }
+p { margin: 0; max-width: 68ch; }
+strong { font-weight: 500; }
+.entrada { font-family: var(--serif); font-size: 19px; line-height: 1.5; font-style: italic; color: var(--tinta); }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--linea); }
+.cifras div { padding: 14px 10px 14px 0; min-width: 0; }
+.cifras div + div { border-left: 1px solid var(--linea); padding-left: 14px; }
+.cifras b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifras small { display: block; font-size: 11.5px; color: var(--suave); line-height: 1.45; margin-top: 4px; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); padding: 0 10px 8px 0; border-bottom: 1px solid var(--tinta); }
+td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 10px; white-space: nowrap; }
+td em { font-style: normal; color: var(--suave); font-size: 12px; display: block; }
+.nota { background: var(--fondo-nota); padding: 14px 16px; font-size: 13.5px; }
+.nota p + p { margin-top: 8px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
+.dos > div { min-width: 0; }
+ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+li { padding-left: 16px; position: relative; max-width: 66ch; }
+li::before { content: '·'; position: absolute; left: 3px; font-weight: 500; }
+.pasos { display: flex; flex-direction: column; }
+.paso { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.paso:first-child { border-top: 1px solid var(--tinta); }
+.paso span { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); padding-top: 3px; }
+.fuente { font-size: 11px; color: var(--suave); line-height: 1.5; }
+@media (max-width: 640px) {
+  body { padding-block: 0; padding-left: 0; padding-right: 0; }
+  .hoja { min-height: 0; margin-bottom: 10px; padding: 26px max(18px, env(safe-area-inset-right, 0px)) 22px max(18px, env(safe-area-inset-left, 0px)); box-shadow: none; }
+  h1 { font-size: 30px; } h2 { font-size: 22px; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .cifras div:nth-child(3) { border-left: none; padding-left: 0; }
+  .cifras div:nth-child(n+3) { border-top: 1px solid var(--linea); }
+  .dos { grid-template-columns: 1fr; }
+  .paso { grid-template-columns: 1fr; gap: 2px; }
+  .cab span { display: none; }
+}
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: var(--papel); padding: 0; }
+  .hoja { box-shadow: none; margin: 0; max-width: none; width: 210mm; height: 297mm; min-height: 0; page-break-after: always; }
+}
+.reparto { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--tinta); }
+.reparto > div { padding: 14px 14px 14px 0; min-width: 0; }
+.reparto > div + div { border-left: 1px solid var(--linea); padding-left: 14px; }
+.reparto h2 { font-size: 22px; margin-bottom: 2px; }
+.reparto .rol { font-size: 12px; color: var(--suave); margin-bottom: 12px; display: block; }
+.reparto li { font-size: 13px; }
+.tarea { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+.tarea:first-child { border-top: 1px solid var(--tinta); }
+.tarea b.num { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1; }
+.tarea p { font-size: 13.5px; }
+.tarea p + p { margin-top: 4px; }
+.tarea .qui { font-size: 11.5px; color: var(--suave); }
+@media (max-width: 640px) { .reparto { grid-template-columns: 1fr; } .reparto > div + div { border-left: none; padding-left: 0; border-top: 1px solid var(--linea); } }
+</style>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>Organización a partir de diciembre de 2026</span></div>
+  <div class="cuerpo">
+    <h1>Quién hace qué a partir de ahora.</h1>
+    <p class="entrada">Tres personas tocan la tienda y la campaña. Para que nada se quede sin dueño ni se pise, esta es la propuesta de reparto. Lo que no esté aquí se habla antes de hacerlo.</p>
+
+    <div class="reparto">
+      <div>
+        <h2>Profit</h2><span class="rol">German, con Henry y Oliver</span>
+        <ul>
+          <li>Campaña en Meta: público, anuncios, textos y calendario.</li>
+          <li>Montaje de anuncios con el material de Sara.</li>
+          <li>Presupuesto: se propone con cuentas y se cambia solo con el sí de Sara.</li>
+          <li>Medición: píxel, Clarity, banner de cookies y los informes que cruzan Meta con los pedidos.</li>
+          <li>El código de la web que mide: cabecera común, ficha de producto y carrito.</li>
+          <li>Leer Clarity y convertirlo en cambios concretos para Sonia.</li>
+          <li>Cupones de campaña, siempre avisando a Sonia.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sonia</h2><span class="rol">Be Banana</span>
+        <ul>
+          <li>La web y GoHighLevel: páginas, menú, portada, textos legales.</li>
+          <li>Pagos: Stripe, PayPal y Bizum, y el checkout.</li>
+          <li>Envíos y Nacex, devoluciones.</li>
+          <li>Correos automáticos y flujos de GHL, n8n y la newsletter.</li>
+          <li>El servidor del catálogo (lo trasladó a su cuenta el 26/11).</li>
+          <li>Montar en GHL lo que necesite la campaña, con nuestras instrucciones.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sara</h2><span class="rol">MÛRA</span>
+        <ul>
+          <li>Grabar y enviar el material: looks, prendas, vídeos.</li>
+          <li>Dar el visto bueno a cada anuncio antes de publicarlo.</li>
+          <li>Decidir ofertas, fechas y presupuesto.</li>
+          <li>Stock y reposiciones, y avisar de lo que se agota.</li>
+          <li>Confirmar devoluciones y reembolsos.</li>
+          <li>Que la tarjeta de Meta tenga saldo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nota">
+      <p><strong>La regla que más nos importa:</strong> el código de la web lo hemos cambiado entre varios y en tres ocasiones (12/11, 26/11 y 27/11) una versión ha pisado a otra. A partir de ahora, quien vaya a tocar la cabecera común, la ficha o el carrito avisa antes por el grupo, y la versión buena es la última que se ha avisado. Nosotros guardamos siempre una copia.</p>
+    </div>
+
+    <div class="nota">
+      <p><strong>Una decisión que tiene que tomar Sara:</strong> el mantenimiento con Sonia está cancelado desde la semana del 9/11. Lo que aparece en la columna de Sonia queda, por tanto, como trabajo por encargo y lo presupuesta ella. Sigue sin estar decidido quién sube productos y actualiza el stock.</p>
+    </div>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>1 / 3</span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>Lo que pedimos a Sonia</span></div>
+  <div class="cuerpo">
+    <h2>Seis cosas para Sonia, por orden de importancia.</h2>
+    <p>Cada punto dice qué pasa, qué hace falta y qué ponemos nosotros. Las instrucciones técnicas completas se las mandamos aparte.</p>
+
+    <div class="pasos">
+      <div class="tarea"><b class="num">1</b><div>
+        <p><strong>Pagos que fallan.</strong> El 26 y el 27/11 hubo muchos intentos de pago fallidos y se desactivó Bizum en Stripe. PayPal también ha fallado otras veces.</p>
+        <p>Hace falta saber si Bizum se puede volver a activar y por qué falla PayPal. Cuando Bizum vuelva, nos avisa y cambiamos el aviso de la web (es un interruptor en nuestro código).</p>
+        <p class="qui">Sonia investiga · Profit cambia el aviso</p></div></div>
+
+      <div class="tarea"><b class="num">2</b><div>
+        <p><strong>Que Meta sepa cuándo hay una compra.</strong> Del 10 al 30/11 Meta solo se enteró de 3 de las 14 ventas; el resto las hemos cruzado a mano con los pedidos. Hay un flujo de GHL que avisa a Meta de cada compra, pero está a medias.</p>
+        <p>Hace falta pasarlo a la conexión «Integración» y añadir un filtro para que los pedidos de prueba no cuenten. Le damos la guía paso a paso y lo probamos juntos en modo prueba.</p>
+        <p class="qui">Sonia lo monta · Profit da la guía y comprueba</p></div></div>
+
+      <div class="tarea"><b class="num">3</b><div>
+        <p><strong>Saber de dónde viene cada pedido.</strong> Los datos de origen (anuncio, Instagram, Google) se guardan en la ficha de la clienta, pero no en el pedido. Con eso los informes serían automáticos.</p>
+        <p>Hace falta ver si GHL permite copiar esos campos al pedido o a la oportunidad del embudo.</p>
+        <p class="qui">Sonia lo mira · Profit dice qué campos</p></div></div>
+
+      <div class="tarea"><b class="num">4</b><div>
+        <p><strong>Una página interna que está abierta.</strong> La página para enviar la newsletter se puede visitar desde fuera (7 visitas en dos semanas).</p>
+        <p>Hace falta protegerla o sacarla del sitio público.</p>
+        <p class="qui">Sonia</p></div></div>
+
+      <div class="tarea"><b class="num">5</b><div>
+        <p><strong>Tener la misma versión del código.</strong> Necesitamos el código actual del servidor del catálogo y el de la portada para guardarlos junto al resto. Si algo se rompe, así se puede volver atrás.</p>
+        <p class="qui">Sonia nos lo pasa</p></div></div>
+
+      <div class="tarea"><b class="num">6</b><div>
+        <p><strong>Envío gratis y cupones.</strong> Comprobado en la tienda: el envío gratis se calcula después del descuento. Con un cupón del 20 %, un pedido de 110 € se queda en 88 € y paga envío. Es correcto, pero conviene que Sara lo sepa antes de la próxima oferta.</p>
+        <p class="qui">Solo informativo · lo decide Sara</p></div></div>
+    </div>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>2 / 3</span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>Lo que hacemos nosotros en diciembre</span></div>
+  <div class="cuerpo">
+    <h2>Lo nuestro en las próximas semanas.</h2>
+    <div class="pasos">
+      <div class="paso"><span>Desde el 30/11</span><p>Público nuevo en la campaña: mujeres de 25 a 54 años y solo Instagram. En noviembre, las de más de 45 se llevaron el 78 % del gasto sin ninguna compra, y las tres compras que vio Meta vinieron de Instagram.</p></div>
+      <div class="paso"><span>7/12</span><p>Revisión del cambio: coste por carrito y compras por edad. Si no mejora, se vuelve atrás.</p></div>
+      <div class="paso"><span>Diciembre</span><p>Anuncio de Navidad con lo que grabó Sara con Jaime el 27/11. Fecha límite de pedidos para Navidad: viernes 18/12 (Nacex).</p></div>
+      <div class="paso"><span>Pendiente</span><p>Carrusel de fiesta: listo, falta el visto bueno de Sara para activarlo.</p></div>
+      <div class="paso"><span>Web</span><p>Que Clarity no grabe la página de devoluciones (lleva datos personales). Es un cambio de una línea en nuestro código; lo preparamos y lo pegamos nosotros.</p></div>
+      <div class="paso"><span>Web</span><p>Revisar tres errores que Clarity ha detectado en la web y el 33 % de visitas que vuelven atrás enseguida.</p></div>
+      <div class="paso"><span>Cada semana</span><p>Informe corto: gasto, visitas, carritos y ventas, separando las que vienen del anuncio de las que no.</p></div>
+    </div>
+
+    <h3 style="margin-top:8px">Cómo nos coordinamos</h3>
+    <ul>
+      <li>Un solo grupo de WhatsApp para decisiones; lo técnico entre Sonia y nosotros, por escrito.</li>
+      <li>Antes de tocar la web, se avisa. Después, se dice qué ha cambiado.</li>
+      <li>Ninguna prueba de compra en la tienda real sin modo de prueba: con el píxel, contarían como ventas.</li>
+      <li>Cualquier cambio de dinero (presupuesto, descuentos, envíos) lo confirma Sara antes.</li>
+    </ul>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>3 / 3</span></div>
+</section>
