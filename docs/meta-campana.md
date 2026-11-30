@@ -236,3 +236,8 @@ Navidad con lo que Sara graba con Jaime el viernes 27 por la tarde.
   **presupuesto a 22 €/día y E reactivado** (copias en `datos/backups/meta_conjunto_presupuesto_20261130.json` y
   `meta_anuncios_20261130_antes_reactivar_E.json`). Activos: D, E, B2 y F. En pausa: G (fin del Black Friday), H
   (pendiente de Sara), A, B y C.
+- **30/11 (noche):** con el OK de German, tras el cruce de `docs/2026-11-30-atribucion-ventas.md`, **público del conjunto
+  cambiado**: mujeres **25–54**, **sin Advantage+ de audiencia** (antes 25–65 con Advantage+ y sugerencia 25–48), **solo
+  Instagram** (feed, stories, reels, inicio de Explorar, perfil y búsqueda; la ubicación «Explorar» clásica ya no la
+  admite la API). Fuera Facebook y Audience Network. Copia previa en `datos/backups/meta_conjunto_publico_20261130.json`.
+  Revisar a los 7 días (7/12): coste por carrito y compras por edad.
