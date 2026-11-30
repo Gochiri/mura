@@ -224,3 +224,7 @@ Navidad con lo que Sara graba con Jaime el viernes 27 por la tarde.
   junto con el cierre del Black Friday (copia en `datos/backups/meta_anuncios_20261128_antes_pausar_E.json`).
 - **30/11:** a petición de German, **G · Black Friday pausado** (copia en `datos/backups/meta_anuncios_20261130_antes_pausar_G.json`).
   Activos: D, B2 y F. Siguen pendientes de su OK: reactivar E, volver a 22 €/día y el carrusel H.
+- **30/11:** `BLACK20` caducado a las 9:20 peninsulares (alguien adelantó el fin; 9 usos). Con el OK de German,
+  **presupuesto a 22 €/día y E reactivado** (copias en `datos/backups/meta_conjunto_presupuesto_20261130.json` y
+  `meta_anuncios_20261130_antes_reactivar_E.json`). Activos: D, E, B2 y F. En pausa: G (fin del Black Friday), H
+  (pendiente de Sara), A, B y C.
