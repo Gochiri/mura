@@ -222,3 +222,5 @@ Navidad con lo que Sara graba con Jaime el viernes 27 por la tarde.
 - **28/11 (15:30 UTC):** con el OK de German, **E pausado hasta el lunes 30** para que Meta reparta el gasto hacia G
   (en 8 h, G había recibido 1,96 € de ~21 €, con 3 carritos de 4 visitas). Activos: D, B2, F y G. Reactivar E el 1/12
   junto con el cierre del Black Friday (copia en `datos/backups/meta_anuncios_20261128_antes_pausar_E.json`).
+- **30/11:** a petición de German, **G · Black Friday pausado** (copia en `datos/backups/meta_anuncios_20261130_antes_pausar_G.json`).
+  Activos: D, B2 y F. Siguen pendientes de su OK: reactivar E, volver a 22 €/día y el carrusel H.
