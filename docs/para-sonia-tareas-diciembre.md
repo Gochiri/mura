@@ -3,17 +3,17 @@
 Detalle técnico de la página 2 de «Quién hace qué» (`docs/entregables/2026-11-30-quien-hace-que.html`).
 Lo que hace Profit está en la página 3.
 
-## Regla de versiones
+## Regla (2/12, decisión de German)
 
-El código de la cabecera común (Tracking Code, fuente en `tienda/codigo-global-tienda.js`),
-la ficha (`tienda/producto.html`) y el carrito (`web/carrito.html`) se han pisado tres veces
-(12/11, 26/11, 27/11). Quien vaya a tocarlos avisa antes por el grupo y, después, pasa el
-código publicado para que el repo quede igual que la web.
+Profit **no toca la web ni GHL**. Todo el código de la web (cabecera común / Tracking Code,
+ficha, carrito, píxel, Clarity, banner) lo cambia Sonia. Profit le pasa los cambios por escrito
+y, cuando ella publique algo, lo dice en el grupo. Los archivos de `tienda/` y `web/` del repo
+son copia de referencia.
 
 ## 1. Pagos
 
 - 26–27/11: muchos intentos fallidos; Bizum desactivado en Stripe tras la incidencia de Openbank/Bizum.
-- ¿Se puede reactivar Bizum? Cuando vuelva, avisar: Profit pone `BIZUM_ACTIVO = true` en el código global.
+- ¿Se puede reactivar Bizum? Cuando vuelva, poner `BIZUM_ACTIVO = true` en el código común para quitar el aviso.
 - PayPal falla de forma recurrente: revisar la conexión en GHL → Pagos.
 
 ## 2. Purchase a Meta (API de Conversiones)
@@ -48,7 +48,11 @@ sacarla del sitio publicado.
 Probado en modo test el 25/11: GHL calcula el umbral de 99 € **después** del descuento, y los
 cupones no se acumulan (el segundo sustituye al primero). Se lo contamos a Sara para la próxima oferta.
 
-## Lo que no pedimos a Sonia
+## 7. Clarity en `/devolucion`
 
-Clarity sin grabar `/devolucion`: hoy `CLARITY_EXCLUIR` tiene `/devoluciones`, pero la página es
-`/devolucion`. Lo corrige Profit en el código global.
+`CLARITY_EXCLUIR` tiene `/devoluciones`, pero la página es `/devolucion` (Clarity registró una
+sesión ahí, con datos personales). Cambio en el código común:
+
+```js
+var CLARITY_EXCLUIR = ['/checkout', '/thank-you', '/gracias', '/devoluciones', '/devolucion'];
+```

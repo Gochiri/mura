@@ -107,6 +107,12 @@ Plan completo: `docs/campanas-meta.md`. Lo esencial:
 
 ## Reglas técnicas que ya nos han mordido
 
+- **Profit no toca la web ni GHL (decisión de German, 2/12/2026).** El código de la web
+  (Tracking Code, ficha, carrito, píxel, Clarity, banner), cupones, envíos y flujos los cambia
+  Sonia. Nosotros preparamos el cambio por escrito (`docs/para-sonia-*.md`) y se lo pasamos.
+  Los archivos de `tienda/` y `web/` son copia de referencia. Reparto completo:
+  `docs/entregables/2026-11-30-quien-hace-que.html`.
+
 - **API de GHL:** la pública es `https://services.leadconnectorhq.com`, con
   cabecera `Version: 2021-07-28` y un token PIT. Usa `curl`: `urllib` devuelve 403
   por Cloudflare.
