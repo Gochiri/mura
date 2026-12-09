@@ -11,3 +11,8 @@ gohighlevel-cli/
 .env
 *.env
 __pycache__/
+
+# Brutos y planos intermedios de los anuncios (pesan cientos de MB; el original está en el Drive de Sara)
+anuncios/*/bruto/
+anuncios/*/px/
+anuncios/*/sin_musica/

@@ -36,7 +36,7 @@ def V(nombre, t0, dur, z=(1.0, 1.08), c=((.5, .5), (.5, .5)), ease=suave, tr=("f
 
 
 def F_(prefijo, dur, z=(1.0, 1.1), c=((.5, .5), (.5, .5)), rot=0, ease=suave, tr=("fade", 0.0)):
-    src = glob.glob(f"{FO}/{prefijo}*")[0]
+    src = (glob.glob(f"{FO}/{prefijo}*") or [None])[0]  # solo hace falta si se monta ese anuncio
     return dict(tipo="foto", src=src, dur=dur, z=z, c=c, rot=rot, ease=ease, tr=tr)
 
 
@@ -89,6 +89,28 @@ ANUNCIOS = {
                 ("Colección de fiesta MÛRA", 9.1, 11.0)],
         estilo=dict(fuente="Cormorant.ttf", cuerpo=72, caja=0.42),
         color="colorbalance=rs=.03:bs=-.03:rm=.02:bm=-.02,eq=contrast=1.04:saturation=1.03",
+    ),
+    # N · Navidad (9/12). Material de Sara y Jaime («VIDEOS SEMANA NAVIDAD», Drive): cuatro looks de
+    #   fiesta (encaje blanco, lentejuelas con encaje negro, brillo negro y dorado, blazer con encaje).
+    #   Planos: brutos pasados a 25 fps sin audio con el nombre del look (blanco, lentejuela, brocado,
+    #   blazer). Un look por plano, dos pasadas, y la fecha límite real del 18/12 al final.
+    "N": dict(
+        planos=[
+            V("blanco", 0.6, 2.2, z=(1.0, 1.08), c=((.5, .45), (.5, .40))),
+            V("lentejuela", 3.6, 2.0, z=(1.08, 1.0), tr=("fade", .4)),
+            V("brocado", 9.6, 2.0, z=(1.0, 1.07), tr=("fade", .4)),
+            V("blazer", 12.6, 2.0, z=(1.07, 1.0), tr=("fade", .4)),
+            V("blanco", 21.0, 1.8, z=(1.0, 1.12), c=((.5, .40), (.5, .32)), tr=("fade", .4)),
+            V("brocado", 21.0, 2.0, z=(1.06, 1.0), tr=("fade", .4)),
+            V("lentejuela", 16.4, 1.6, z=(1.0, 1.06), tr=("fade", .4)),
+            V("blazer", 35.2, 2.2, z=(1.0, 1.10), c=((.5, .40), (.5, .34)), tr=("fade", .4)),
+            TARJ(["M Û R A", "NAVIDAD", "Pide hasta el viernes 18/12", "stylebymura.com"], CREMA, TINTA, 3.2,
+                 tr=("fade", .6)),
+        ],
+        textos=[("Cuatro looks para tus fiestas", 0.3, 4.4), ("Encaje, lentejuelas y brillo", 4.8, 10.4),
+                ("Pide hasta el viernes 18/12", 10.8, 15.3)],
+        estilo=dict(fuente="Cormorant.ttf", cuerpo=72, caja=0.42),
+        color="colorbalance=rs=.02:bs=-.02,eq=contrast=1.04:saturation=1.03",
     ),
     # G · energía: cortes cortos, golpes de zoom, destellos en blanco, tarjeta final en negro
     "G": dict(

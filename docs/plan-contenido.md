@@ -413,3 +413,15 @@ Música pendiente. Textos sin revisar por Sara.
 
 **Validación (22/11):** Sara valida E, B2 v2, F v3 y G con música. Le gustan más con los cambios (más variedad de
 prendas en B2 y F). Pendiente: subirlos a Meta y el stock de las prendas de B2 y F.
+
+## Anuncio de Navidad (9/12)
+
+Se tenía que montar el 28–29/11 con lo que grabaron Sara y Jaime y se quedó sin hacer; lo reclamó Sara el 9/12.
+Material: carpeta de Drive «VIDEOS SEMANA NAVIDAD» (6 vídeos; 4 de un look cada uno y 2 ya editados con los cuatro).
+
+- **N · Navidad, cuatro looks:** encaje blanco, lentejuelas con encaje negro, brillo negro y dorado, blazer negro con
+  encaje. 19 s, una pasada por look y otra más cerca, tarjeta final «MÛRA · NAVIDAD · Pide hasta el viernes 18/12 ·
+  stylebymura.com». Textos: «Cuatro looks para tus fiestas», «Encaje, lentejuelas y brillo», «Pide hasta el viernes 18/12».
+- Música: «Evening Glamour» desde 72,5 s (F usa el mismo tema desde 16,5 s).
+- Montaje: `plantillas/anuncios/montar_fiesta.py` (anuncio `N`); salida `anuncios/finales/N_navidad_9x16.mp4` y `_4x5.mp4`.
+- Pendiente: validación de Sara y subirlo en pausa; activar con el OK de German.
