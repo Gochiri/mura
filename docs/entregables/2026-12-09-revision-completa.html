@@ -1,0 +1,238 @@
+<title>MÛRA · Revisión de diciembre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Documento A4 de MÛRA: hojas crema apiladas, una idea por hoja, pensado para
+   descargarse en PDF. Un solo aspecto a propósito (papel), en claro siempre. */
+:root {
+  --papel: #F6F2EB;
+  --tinta: #1E1B1A;
+  --suave: #6B645C;
+  --linea: #D9D1C5;
+  --mesa: #E4DDD2;
+  --fondo-nota: #EDE7DC;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--mesa); color: var(--tinta); font-family: var(--sans); font-weight: 300; font-size: 14.5px; line-height: 1.65; padding-block: 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
+.hoja { background: var(--papel); width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto 28px; padding: 16mm 17mm 14mm; display: flex; flex-direction: column; box-shadow: 0 2px 18px rgba(30,27,26,.10); }
+.cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--linea); padding-bottom: 10px; margin-bottom: 26px; }
+.marca { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: .42em; }
+.cab span { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--suave); text-align: right; }
+.pie { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--suave); border-top: 1px solid var(--linea); }
+.cuerpo { display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--sans); font-weight: 400; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--suave); margin: 0 0 8px; }
+p { margin: 0; max-width: 68ch; }
+strong { font-weight: 500; }
+.entrada { font-family: var(--serif); font-size: 19px; line-height: 1.5; font-style: italic; color: var(--tinta); }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--linea); }
+.cifras div { padding: 14px 10px 14px 0; min-width: 0; }
+.cifras div + div { border-left: 1px solid var(--linea); padding-left: 14px; }
+.cifras b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cifras small { display: block; font-size: 11.5px; color: var(--suave); line-height: 1.45; margin-top: 4px; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); padding: 0 10px 8px 0; border-bottom: 1px solid var(--tinta); }
+td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 10px; white-space: nowrap; }
+td em { font-style: normal; color: var(--suave); font-size: 12px; display: block; }
+.nota { background: var(--fondo-nota); padding: 14px 16px; font-size: 13.5px; }
+.nota p + p { margin-top: 8px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
+.dos > div { min-width: 0; }
+ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+li { padding-left: 16px; position: relative; max-width: 66ch; }
+li::before { content: '·'; position: absolute; left: 3px; font-weight: 500; }
+.pasos { display: flex; flex-direction: column; }
+.paso { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.paso:first-child { border-top: 1px solid var(--tinta); }
+.paso span { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--suave); padding-top: 3px; }
+.fuente { font-size: 11px; color: var(--suave); line-height: 1.5; }
+@media (max-width: 640px) {
+  body { padding-block: 0; padding-left: 0; padding-right: 0; }
+  .hoja { min-height: 0; margin-bottom: 10px; padding: 26px max(18px, env(safe-area-inset-right, 0px)) 22px max(18px, env(safe-area-inset-left, 0px)); box-shadow: none; }
+  h1 { font-size: 30px; } h2 { font-size: 22px; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .cifras div:nth-child(3) { border-left: none; padding-left: 0; }
+  .cifras div:nth-child(n+3) { border-top: 1px solid var(--linea); }
+  .dos { grid-template-columns: 1fr; }
+  .paso { grid-template-columns: 1fr; gap: 2px; }
+  .cab span { display: none; }
+}
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: var(--papel); padding: 0; }
+  .hoja { box-shadow: none; margin: 0; max-width: none; width: 210mm; height: 297mm; min-height: 0; page-break-after: always; }
+}
+.alerta { border-left: 3px solid var(--tinta); background: var(--fondo-nota); padding: 14px 16px; font-size: 13.5px; }
+.alerta p + p { margin-top: 6px; }
+.barra { display: grid; grid-template-columns: 70px 1fr 64px; gap: 10px; align-items: center; font-size: 12.5px; padding: 4px 0; }
+.barra i { display: block; height: 12px; background: var(--tinta); }
+.barra i.claro { background: #B9AFA2; }
+.barra b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.tarea { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--linea); }
+.tarea:first-child { border-top: 1px solid var(--tinta); }
+.tarea b.num { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1; }
+.tarea p { font-size: 13px; }
+.tarea .qui { font-size: 11.5px; color: var(--suave); margin-top: 3px; }
+</style>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>Revisión de la campaña · 10/11 al 9/12/2026</span></div>
+  <div class="cuerpo">
+    <h1>Qué está funcionando, qué no y qué cambiamos.</h1>
+    <p class="entrada">Los anuncios atraen a mucha gente y cada vez más barato. Lo que falla es el último paso: de cada 100 carritos que vienen del anuncio, apenas 3 acaban en compra. Ahí es donde hay que trabajar antes de Navidad.</p>
+
+    <div class="cifras">
+      <div><b>714 €</b><small>invertidos en Meta en 30 días</small></div>
+      <div><b>2.774</b><small>visitas a la web desde los anuncios</small></div>
+      <div><b>218</b><small>veces que se añadió una prenda al carrito</small></div>
+      <div><b>7</b><small>ventas que podemos demostrar que vienen del anuncio (723,40 €)</small></div>
+    </div>
+
+    <div class="alerta">
+      <p><strong>Lo más urgente.</strong> Del 4 al 9/12 los anuncios han llevado unas 700 visitas y 60 carritos, y en la tienda no ha habido ni un solo intento de pago, ni siquiera fallido. Hasta el 3/12 siempre había alguno. Antes de cambiar nada más, Sonia tiene que hacer hoy una compra de prueba completa desde el móvil, entrando desde Instagram.</p>
+    </div>
+
+    <h3>Las cinco conclusiones</h3>
+    <div class="pasos">
+      <div class="paso"><span>Ventas</span><p>Tenías razón: la mayoría de las ventas vienen de vuestro entorno. De 19 ventas, 7 tienen prueba de venir del anuncio. Por cada euro invertido han vuelto 1,01 € demostrables, no 6.</p></div>
+      <div class="paso"><span>Público</span><p>En noviembre, las mayores de 45 se llevaron el 78 % del gasto sin comprar nada. Todas las compras del anuncio fueron de mujeres de 35 a 44 y por Instagram.</p></div>
+      <div class="paso"><span>Anuncios</span><p>«Así llega tu pedido» es el que mejor funciona en sus dos versiones. Los anuncios de una sola prenda y de colección no arrancan.</p></div>
+      <div class="paso"><span>Web</span><p>La web es rápida, pero 8 de cada 10 visitas navegan dentro de la app de Instagram o Facebook, donde el pago es más delicado. Es el punto que más sospechamos.</p></div>
+      <div class="paso"><span>Precio</span><p>Con 19 ventas todavía no hay datos para tocar precios. No proponemos bajar la marca: vamos a sacar qué piezas se miran y se guardan mucho pero no se venden.</p></div>
+    </div>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>1 / 4</span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>De dónde vienen las ventas</span></div>
+  <div class="cuerpo">
+    <h2>De 19 ventas, 7 vienen del anuncio. El resto, de quien ya os conoce.</h2>
+    <p>Hemos revisado una a una las ventas pagadas en la web del 10/11 al 9/12 (19 ventas, 1.646,70 €) y el rastro que deja cada una: si la clienta entró desde un anuncio, desde el perfil de Instagram de MÛRA, desde Google o sin ningún rastro.</p>
+
+    <div class="tabla"><table>
+      <thead><tr><th>Cómo llegó</th><th class="n">Ventas</th><th class="n">Importe</th></tr></thead>
+      <tbody>
+        <tr><td>Desde un anuncio<em>Meta la registra o la clienta entró con el enlace del anuncio</em></td><td class="n">7</td><td class="n">723,40 €</td></tr>
+        <tr><td>Desde el perfil de Instagram de MÛRA o desde Google<em>gente que ya os sigue o que os busca</em></td><td class="n">5–6</td><td class="n">264–303 €</td></tr>
+        <tr><td>Sin rastro<em>entorno, boca a boca, newsletter, o alguien que vio el anuncio y volvió más tarde</em></td><td class="n">6–7</td><td class="n">620–659 €</td></tr>
+        <tr><td><strong>Total</strong></td><td class="n"><strong>19</strong></td><td class="n"><strong>1.646,70 €</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fuente">Hay varias ventas de 39 € y en una no se puede saber si vino del perfil o de otro sitio; por eso los rangos.</p>
+
+    <div class="dos">
+      <div>
+        <h3>Las cuentas</h3>
+        <ul>
+          <li>Ventas del anuncio entre lo invertido: 723,40 / 714 = <strong>1,01 € por euro</strong>.</li>
+          <li>En noviembre, 646,40 / 523,86 = 1,23 €. En diciembre, 77 / 190 = 0,41 €.</li>
+          <li>El «6 por 1» del 30/11 dividía todas las ventas del Black entre lo invertido esos días. Estaba mal planteado y lo retiramos.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>La compra de Almería</h3>
+        <p>Es de una clienta que entró con el enlace del anuncio «Así llega tu pedido» el 15/11 y compró el 29/11 (99,20 €). Las otras compras del anuncio son de Valencia, Jaén, Alicante y Málaga: clientas que no parecen de vuestro entorno.</p>
+      </div>
+    </div>
+
+    <div class="nota">
+      <p><strong>El pantalón Balloon.</strong> Estuvo en 7 de las 10 ventas del Black y fue la puerta de entrada de varias compras con más prendas. Estamos de acuerdo con no reponerlo y con no hacerlo protagonista: los anuncios de Navidad se centran en piezas que representan MÛRA.</p>
+    </div>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>2 / 4</span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>A quién llegan los anuncios</span></div>
+  <div class="cuerpo">
+    <h2>Meta tiende a gastar en mujeres mayores que miran pero no compran.</h2>
+    <p>Reparto del gasto por edad. En noviembre el público era más abierto; desde el 30/11 solo sale en Instagram y a mujeres de 25 a 54 años.</p>
+
+    <div class="dos">
+      <div>
+        <h3>Noviembre · 524 €</h3>
+        <div class="barra"><span>25–34</span><i class="claro" style="width:6%"></i><b>6 %</b></div>
+        <div class="barra"><span>35–44</span><i style="width:16%"></i><b>16 %</b></div>
+        <div class="barra"><span>45–54</span><i class="claro" style="width:38%"></i><b>38 %</b></div>
+        <div class="barra"><span>55–64</span><i class="claro" style="width:30%"></i><b>30 %</b></div>
+        <div class="barra"><span>65+</span><i class="claro" style="width:10%"></i><b>10 %</b></div>
+        <p class="fuente" style="margin-top:6px">Las 3 compras que registró Meta: todas de 35 a 44.</p>
+      </div>
+      <div>
+        <h3>Diciembre · 190 €</h3>
+        <div class="barra"><span>25–34</span><i class="claro" style="width:7%"></i><b>7 %</b></div>
+        <div class="barra"><span>35–44</span><i style="width:28%"></i><b>28 %</b></div>
+        <div class="barra"><span>45–54</span><i class="claro" style="width:65%"></i><b>65 %</b></div>
+        <p class="fuente" style="margin-top:6px">1 compra registrada (45–54). Carrito más barato en 35–44: 1,99 €, frente a 2,33 €.</p>
+      </div>
+    </div>
+
+    <div class="cifras">
+      <div><b>−35 %</b><small>coste de cada carrito desde el cambio: 2,38 € frente a 3,67 €</small></div>
+      <div><b>0</b><small>compras desde Facebook en 30 días (206 € gastados allí en noviembre)</small></div>
+      <div><b>25.785</b><small>personas distintas han visto los anuncios</small></div>
+      <div><b>2,5</b><small>veces de media que los ha visto cada una</small></div>
+    </div>
+
+    <h3>Qué anuncio trae qué (10/11 al 9/12)</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>Anuncio</th><th class="n">Gasto</th><th class="n">Carritos</th><th class="n">€ por carrito</th><th class="n">Compras</th></tr></thead>
+      <tbody>
+        <tr><td>Así llega tu pedido · fiesta</td><td class="n">245,51 €</td><td class="n">100</td><td class="n">2,46 €</td><td class="n">1</td></tr>
+        <tr><td>Así llega tu pedido</td><td class="n">275,39 €</td><td class="n">72</td><td class="n">3,82 €</td><td class="n">2</td></tr>
+        <tr><td>El detalle</td><td class="n">102,81 €</td><td class="n">24</td><td class="n">4,28 €</td><td class="n">0</td></tr>
+        <tr><td>Fiesta de noche</td><td class="n">40,67 €</td><td class="n">10</td><td class="n">4,07 €</td><td class="n">0</td></tr>
+        <tr><td>Looks de calle</td><td class="n">17,37 €</td><td class="n">1</td><td class="n">17,37 €</td><td class="n">0</td></tr>
+        <tr><td>Mírala de cerca</td><td class="n">16,37 €</td><td class="n">5</td><td class="n">3,27 €</td><td class="n">1</td></tr>
+        <tr><td>Nueva colección y Black Friday</td><td class="n">16,10 €</td><td class="n">6</td><td class="n">—</td><td class="n">0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fuente">Fuente: Meta. «Compras» son las que Meta registra; las ventas reales del anuncio son 7 (página 2), porque Meta todavía no recibe el aviso de cada compra.</p>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>3 / 4</span></div>
+</section>
+
+<section class="hoja">
+  <div class="cab"><div class="marca">MÛRA</div><span>La web, el precio y los cambios</span></div>
+  <div class="cuerpo">
+    <h2>El freno está entre el carrito y el pago.</h2>
+    <p class="fuente">Fuentes: Clarity del 16 al 30/11 (2.688 visitas), Meta y los pagos de la tienda.</p>
+    <div class="dos">
+      <div>
+        <h3>Lo que va bien</h3>
+        <ul>
+          <li>La web carga en 1,8 segundos y ya no da saltos al cargar.</li>
+          <li>De cada 100 visitas del anuncio, 8 añaden algo al carrito: una cifra normal en moda (orientativo, de 5 a 8).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que frena</h3>
+        <ul>
+          <li>Del carrito a la compra pasan unas 3 de cada 100; en moda lo habitual es bastante más (orientativo, 20 a 30).</li>
+          <li>8 de cada 10 visitas navegan dentro de la app de Instagram o Facebook. Ahí PayPal y Bizum fallan más y no hay datos guardados.</li>
+          <li>Pagos fallidos el 26 y 27/11, Bizum desactivado, PayPal falla a menudo y ningún intento desde el 4/12.</li>
+          <li>El envío gratis se calcula después del descuento: con un 20 %, un pedido de 110 € paga envío.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Los cambios, por orden</h3>
+    <div class="pasos">
+      <div class="tarea"><b class="num">1</b><div><p>Compra de prueba completa desde el móvil, entrando por Instagram, y revisión de Stripe, PayPal y Bizum.</p><p class="qui">Sonia · hoy</p></div></div>
+      <div class="tarea"><b class="num">2</b><div><p>Que Meta reciba el aviso de cada compra, para que busque compradoras y no solo gente que añade al carrito.</p><p class="qui">Sonia monta, Profit da la guía y comprueba · esta semana</p></div></div>
+      <div class="tarea"><b class="num">3</b><div><p>Anuncios solo para mujeres de 25 a 44 años durante una semana, y revisión el 16/12.</p><p class="qui">Profit · con tu OK</p></div></div>
+      <div class="tarea"><b class="num">4</b><div><p>Anuncio de Navidad con lo grabado con Jaime y el carrusel de fiesta, con la fecha límite del viernes 18/12 bien visible.</p><p class="qui">Profit monta · tú validas</p></div></div>
+      <div class="tarea"><b class="num">5</b><div><p>Precio prenda por prenda: cuántas veces se mira, se añade al carrito y se vende. Las que se guardan mucho y no se venden, a revisar contigo una a una. Sin bajar la marca.</p><p class="qui">Profit · cuando el pago esté comprobado</p></div></div>
+    </div>
+
+    <div class="nota"><p><strong>Lo que necesitamos de ti:</strong> el OK a la edad de 25 a 44, el visto bueno al carrusel y al anuncio de Navidad, decidir si la próxima oferta mantiene el envío gratis sobre el importe con descuento, y quién sube productos y stock a partir de ahora.</p></div>
+  </div>
+  <div class="pie"><span>Profit Technology para MÛRA</span><span>4 / 4</span></div>
+</section>
