@@ -424,4 +424,4 @@ Material: carpeta de Drive «VIDEOS SEMANA NAVIDAD» (6 vídeos; 4 de un look ca
   stylebymura.com». Textos: «Cuatro looks para tus fiestas», «Encaje, lentejuelas y brillo», «Pide hasta el viernes 18/12».
 - Música: «Evening Glamour» desde 72,5 s (F usa el mismo tema desde 16,5 s).
 - Montaje: `plantillas/anuncios/montar_fiesta.py` (anuncio `N`); salida `anuncios/finales/N_navidad_9x16.mp4` y `_4x5.mp4`.
-- Pendiente: validación de Sara y subirlo en pausa; activar con el OK de German.
+- Validado por Sara y activado el 9/12 (anuncio `52595936657956`, `docs/meta-campana.md`).

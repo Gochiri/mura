@@ -241,3 +241,14 @@ Navidad con lo que Sara graba con Jaime el viernes 27 por la tarde.
   Instagram** (feed, stories, reels, inicio de Explorar, perfil y búsqueda; la ubicación «Explorar» clásica ya no la
   admite la API). Fuera Facebook y Audience Network. Copia previa en `datos/backups/meta_conjunto_publico_20261130.json`.
   Revisar a los 7 días (7/12): coste por carrito y compras por edad.
+
+## Anuncio de Navidad (9/12)
+
+| Anuncio | Id | utm_campaign / utm_content | Estado |
+|---|---|---|---|
+| N · Navidad, cuatro looks | 52595936657956 (vídeo 1895671991600393, creatividad 1717811989950771) | navidad_2026 / N_navidad_looks | Validado por Sara y activado el 9/12 (en revisión de Meta al activarlo) |
+
+Mismo conjunto (22 €/día, sin cambio de presupuesto), destino la colección «Fiesta», botón «Comprar», mejoras
+automáticas de Meta desactivadas. Copia previa del estado de los anuncios en `datos/backups/meta_anuncios_antes_N_20261209.json`.
+Siguen activos D, E, B2 y F. Revisar el 12/12 cuánto gasto recibe N; la fecha límite del texto es el viernes 18/12:
+pausarlo o cambiar el texto el 18/12 por la noche.
