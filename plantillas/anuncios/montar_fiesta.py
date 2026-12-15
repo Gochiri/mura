@@ -112,6 +112,27 @@ ANUNCIOS = {
         estilo=dict(fuente="Cormorant.ttf", cuerpo=72, caja=0.42),
         color="colorbalance=rs=.02:bs=-.02,eq=contrast=1.04:saturation=1.03",
     ),
+    # R · Así llega tu regalo (15/12): tomas de Sara preparando pedidos en el taller con papel de seda rojo.
+    #   Planos en anuncios/regalo/px: vapor y encaje (4K horizontal recortado a vertical), pedido1 y pedido2.
+    #   Sin promesas: solo lo que se ve en las tomas, y la fecha límite real del 18/12.
+    "R": dict(
+        planos=[
+            V("encaje", 3.2, 2.4, z=(1.0, 1.06)),
+            V("vapor", 0.0, 1.6, z=(1.06, 1.0), tr=("fade", .3)),
+            V("pedido1", 3.0, 2.0, z=(1.0, 1.06), tr=("fade", .3)),
+            V("pedido1", 15.5, 2.0, z=(1.0, 1.05), tr=("fade", .3)),
+            V("pedido1", 19.5, 1.8, z=(1.05, 1.0), tr=("fade", .3)),
+            V("pedido2", 24.0, 1.8, z=(1.0, 1.05), tr=("fade", .3)),
+            V("pedido1", 54.5, 2.0, z=(1.0, 1.05), tr=("fade", .3)),
+            V("pedido1", 72.0, 2.4, z=(1.0, 1.06), tr=("fade", .3)),
+            TARJ(["M Û R A", "NAVIDAD", "Pide hasta el viernes 18/12", "stylebymura.com"], CREMA, TINTA, 3.2,
+                 tr=("fade", .6)),
+        ],
+        textos=[("Así llega tu regalo", 0.3, 4.6), ("Envuelto a mano en papel de seda", 5.0, 10.2),
+                ("Pide hasta el viernes 18/12", 10.6, 15.0)],
+        estilo=dict(fuente="Cormorant.ttf", cuerpo=72, caja=0.42),
+        color="colorbalance=rs=.02:bs=-.02,eq=contrast=1.04:saturation=1.03",
+    ),
     # G · energía: cortes cortos, golpes de zoom, destellos en blanco, tarjeta final en negro
     "G": dict(
         planos=[
