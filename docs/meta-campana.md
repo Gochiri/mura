@@ -252,3 +252,18 @@ Mismo conjunto (22 €/día, sin cambio de presupuesto), destino la colección �
 automáticas de Meta desactivadas. Copia previa del estado de los anuncios en `datos/backups/meta_anuncios_antes_N_20261209.json`.
 Siguen activos D, E, B2 y F. Revisar el 12/12 cuánto gasto recibe N; la fecha límite del texto es el viernes 18/12:
 pausarlo o cambiar el texto el 18/12 por la noche.
+
+## Anuncios R y O (15/12), en pausa hasta el OK de Sara
+
+Pedido por German el 15/12. Copia previa: `datos/backups/meta_anuncios_antes_R_O_20261215.json`. Conjunto `52588391414956`.
+
+- **R · Así llega tu regalo** (`52598434002556`, vídeo `1658076049393926`, creatividad `1145074785037081`):
+  19 s con las tomas de Sara en el taller (pantalón de encaje blanco, vapor, papel de seda rojo, sobre, tarjeta, bolsa).
+  Montaje: `plantillas/anuncios/montar_fiesta.py` (anuncio `R`), música «Evening Glamour» desde 40 s; salida
+  `anuncios/finales/R_regalo_9x16.mp4` y `_4x5.mp4`. Lleva a la colección Fiesta; `utm_content=R_asi_llega_regalo`.
+- **O · Un look por ocasión** (`52598435230956`, creatividad `29785886824381031`): carrusel de 3 tarjetas 4:5
+  (`anuncios/carrusel_ocasiones/`, generador `plantillas/anuncios/carrusel_ocasiones.py`), cada una a su prenda,
+  elegidas por Sara: cena de empresa → Blazer Verde Broche Joya; Nochebuena → Pantalón Palazzo Blanco;
+  Nochevieja → Sobrefalda Negra Bordado Lentejuelas. `utm_content=O_look_por_ocasion`. Revisar el stock de las
+  tres antes de activar y en cada revisión.
+- Los dos llevan «Pide hasta el viernes 18 de diciembre»: el 18 por la noche se pausan o se cambia el texto, con N.
