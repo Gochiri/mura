@@ -267,3 +267,6 @@ Pedido por German el 15/12. Copia previa: `datos/backups/meta_anuncios_antes_R_O
   Nochevieja → Sobrefalda Negra Bordado Lentejuelas. `utm_content=O_look_por_ocasion`. Revisar el stock de las
   tres antes de activar y en cada revisión.
 - Los dos llevan «Pide hasta el viernes 18 de diciembre»: el 18 por la noche se pausan o se cambia el texto, con N.
+- **15/12: R y O activados** con el OK de Sara y de German (copia en `datos/backups/meta_anuncios_antes_activar_R_O_20261215.json`).
+  Stock al activar: Blazer Verde Broche Joya 3/3/3 (S/M/L), Palazzo Blanco 1/2/3 (S/M/L), Sobrefalda Lentejuelas 5.
+  Activos en el conjunto (22 €/día): D, E, B2, F, N, R y O.
