@@ -261,7 +261,7 @@ Pedido por German el 15/12. Copia previa: `datos/backups/meta_anuncios_antes_R_O
   19 s con las tomas de Sara en el taller (pantalón de encaje blanco, vapor, papel de seda rojo, sobre, tarjeta, bolsa).
   Montaje: `plantillas/anuncios/montar_fiesta.py` (anuncio `R`), música «Evening Glamour» desde 40 s; salida
   `anuncios/finales/R_regalo_9x16.mp4` y `_4x5.mp4`. Lleva a la colección Fiesta; `utm_content=R_asi_llega_regalo`.
-- **O · Un look por ocasión** (`52598435230956`, creatividad `29785886824381031`): carrusel de 3 tarjetas 4:5
+- **O · Un look por ocasión** (`52598435230956`, creatividad `1857942202111254`; la primera, `29785886824381031` en 4:5, no se veía en la vista previa de Instagram y se cambió a 1:1 con `ALTO=1080 SUFIJO=_1x1`): carrusel de 3 tarjetas 1:1
   (`anuncios/carrusel_ocasiones/`, generador `plantillas/anuncios/carrusel_ocasiones.py`), cada una a su prenda,
   elegidas por Sara: cena de empresa → Blazer Verde Broche Joya; Nochebuena → Pantalón Palazzo Blanco;
   Nochevieja → Sobrefalda Negra Bordado Lentejuelas. `utm_content=O_look_por_ocasion`. Revisar el stock de las
