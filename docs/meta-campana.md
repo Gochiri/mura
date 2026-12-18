@@ -270,3 +270,7 @@ Pedido por German el 15/12. Copia previa: `datos/backups/meta_anuncios_antes_R_O
 - **15/12: R y O activados** con el OK de Sara y de German (copia en `datos/backups/meta_anuncios_antes_activar_R_O_20261215.json`).
   Stock al activar: Blazer Verde Broche Joya 3/3/3 (S/M/L), Palazzo Blanco 1/2/3 (S/M/L), Sobrefalda Lentejuelas 5.
   Activos en el conjunto (22 €/día): D, E, B2, F, N, R y O.
+- **18/12 (20:00 Madrid): R y O pausados** con el OK de German (copia en `datos/backups/meta_anuncios_antes_pausar_R_O_20261218.json`).
+  Resultados 15–18/12: R 2,46 €, 4 visitas, 0 carritos; O 1,96 €, 9 visitas, 0 carritos (Meta apenas les repartió gasto frente a E).
+  N sigue activo hasta que German decida (9–18/12: 51,66 €, 182 visitas, 30 carritos, 0 ventas reales). Activos: D, E, B2, F y N.
+  Sin pedidos ni intentos de pago en GHL desde el 15/12 19:03; pedida a Sonia una compra de prueba desde Instagram.
